@@ -1,0 +1,28 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Found Items</title>
+</head>
+<body>
+  <h1>Found Items - <%= category ? category : "All" %></h1>
+
+  <a href="/">Home</a> | <a href="/found/report?category=<%= category || '' %>">Report Found</a>
+
+  <ul>
+    <% if (items.length === 0) { %>
+      <li>No items found.</li>
+    <% } else { %>
+      <% items.forEach(item => { %>
+        <li>
+          <strong><%= item.itemName %></strong> — <%= item.category %> — <%= item.locationFound %> — <%= new Date(item.dateFound).toLocaleDateString() %>
+          <p><%= item.description %></p>
+          <small>Finder: <%= item.finderName %> | <%= item.finderContact %></small>
+        </li>
+      <% }) %>
+    <% } %>
+  </ul>
+</body>
+</html>

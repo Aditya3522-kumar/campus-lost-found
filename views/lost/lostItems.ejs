@@ -1,0 +1,61 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Lost Items</title>
+</head>
+<body>
+  <div class="mb-4">
+  <h2 class="fw-bold">
+    <%= category ? category.toUpperCase() + " - Lost Items" : "All Lost Items" %>
+  </h2>
+</div>
+
+<% if (items.length === 0) { %>
+  <div class="alert alert-info">
+    No lost items reported yet.
+  </div>
+<% } %>
+
+<div class="row g-4">
+  <% items.forEach(item => { %>
+
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+
+          <h5 class="card-title fw-bold"><%= item.itemName %></h5>
+
+          <span class="badge bg-secondary mb-2">
+            <%= item.category %>
+          </span>
+
+          <p class="card-text mt-2">
+            <%= item.description || "No description provided." %>
+          </p>
+
+          <ul class="list-unstyled small text-muted">
+            <li><strong>Location:</strong> <%= item.locationLost %></li>
+            <li><strong>Date:</strong>
+              <%= item.dateLost ? item.dateLost.toDateString() : "N/A" %>
+            </li>
+          </ul>
+
+          <hr>
+
+          <p class="small">
+            <strong>Reported by:</strong> <%= item.reporterName %><br>
+            <strong>Contact:</strong> <%= item.reporterContact || "N/A" %>
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+  <% }) %>
+</div>
+
+</body>
+</html>

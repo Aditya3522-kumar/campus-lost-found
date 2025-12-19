@@ -1,0 +1,74 @@
+<div class="mb-4 text-center">
+  <h2 class="fw-bold">Report Lost Item</h2>
+  <p class="text-muted">
+    Fill out the details of your lost item to help others find it.
+  </p>
+</div>
+
+<form action="/lost/report" method="POST" class="needs-validation" novalidate>
+
+  <!-- Item Name -->
+  <div class="mb-3">
+    <label for="itemName" class="form-label">Item Name <span class="text-danger">*</span></label>
+    <input type="text" class="form-control" id="itemName" name="itemName" placeholder="Enter item name" required>
+  </div>
+
+  <!-- Category (readonly) -->
+  <div class="mb-3">
+    <label for="category" class="form-label">Category</label>
+    <input type="text" class="form-control" id="category" name="category" value="<%= category %>" readonly>
+  </div>
+
+  <!-- Description -->
+  <div class="mb-3">
+    <label for="description" class="form-label">Description</label>
+    <textarea class="form-control" id="description" name="description" placeholder="Optional: Add details about the item" rows="3"></textarea>
+  </div>
+
+  <!-- Location -->
+  <div class="mb-3">
+    <label for="location" class="form-label">Location Lost</label>
+    <input type="text" class="form-control" id="location" name="location" placeholder="Where was it lost?">
+  </div>
+
+  <!-- Date -->
+  <div class="mb-3">
+    <label for="dateLost" class="form-label">Date Lost</label>
+    <input type="date" class="form-control" id="dateLost" name="dateLost">
+  </div>
+
+  <!-- Reporter Name -->
+  <div class="mb-3">
+    <label for="reporterName" class="form-label">Your Name</label>
+    <input type="text" class="form-control" id="reporterName" name="reporterName" placeholder="Your name">
+  </div>
+
+  <!-- Reporter Contact -->
+  <div class="mb-3">
+    <label for="reporterContact" class="form-label">Your Contact</label>
+    <input type="text" class="form-control" id="reporterContact" name="reporterContact" placeholder="Phone or email">
+  </div>
+
+  <!-- Submit Button -->
+  <div class="text-center">
+    <button type="submit" class="btn btn-danger px-5">Submit</button>
+  </div>
+
+</form>
+
+<script>
+  // Bootstrap validation
+  (() => {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })
+  })()
+</script>

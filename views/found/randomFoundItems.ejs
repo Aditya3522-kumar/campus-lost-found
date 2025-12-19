@@ -1,0 +1,60 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Random Found Items</title>
+</head>
+<body>
+
+ <div class="mb-4">
+  <h2 class="fw-bold">Found Items</h2>
+</div>
+
+<% if (items.length === 0) { %>
+  <div class="alert alert-warning">
+    No found items available.
+  </div>
+<% } %>
+
+<div class="row g-4">
+  <% items.forEach(item => { %>
+
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-sm h-100">
+
+        <% if (item.imageUrl) { %>
+          <img
+            src="<%= item.imageUrl %>"
+            class="card-img-top"
+            alt="Found Item">
+        <% } %>
+
+        <div class="card-body">
+
+          <h5 class="card-title fw-bold"><%= item.itemName %></h5>
+
+          <span class="badge bg-success mb-2">
+            <%= item.category %>
+          </span>
+
+          <p class="card-text mt-2">
+            <%= item.description || "No description available." %>
+          </p>
+
+          <ul class="list-unstyled small text-muted">
+            <li><strong>Found at:</strong> <%= item.locationFound %></li>
+            <li><strong>Date:</strong>
+              <%= item.dateFound ? item.dateFound.toDateString() : "N/A" %>
+            </li>
+          </ul>
+
+        </div>
+      </div>
+    </div>
+
+  <% }) %>
+</div>
+
+</body>
+</html>

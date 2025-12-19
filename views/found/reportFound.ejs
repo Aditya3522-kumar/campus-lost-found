@@ -1,0 +1,80 @@
+<div class="mb-4 text-center">
+  <h2 class="fw-bold">Report Found Item</h2>
+  <p class="text-muted">
+    Fill out the details of the item you found to help reunite it with its owner.
+  </p>
+</div>
+
+<form action="/found/report" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+
+  <!-- Item Name -->
+  <div class="mb-3">
+    <label for="itemName" class="form-label">Item Name <span class="text-danger">*</span></label>
+    <input type="text" class="form-control" id="itemName" name="itemName" placeholder="Enter item name" required>
+  </div>
+
+  <!-- Category (readonly) -->
+  <div class="mb-3">
+    <label for="category" class="form-label">Category</label>
+    <input type="text" class="form-control" id="category" name="category" value="<%= category %>" readonly>
+  </div>
+
+  <!-- Description -->
+  <div class="mb-3">
+    <label for="description" class="form-label">Description</label>
+    <textarea class="form-control" id="description" name="description" placeholder="Optional: Add details about the item" rows="3"></textarea>
+  </div>
+
+  <!-- Location -->
+  <div class="mb-3">
+    <label for="locationFound" class="form-label">Where You Found It</label>
+    <input type="text" class="form-control" id="locationFound" name="locationFound" placeholder="Location where found">
+  </div>
+
+  <!-- Date Found -->
+  <div class="mb-3">
+    <label for="dateFound" class="form-label">Date Found</label>
+    <input type="date" class="form-control" id="dateFound" name="dateFound">
+  </div>
+
+  <!-- Finder Name -->
+  <div class="mb-3">
+    <label for="finderName" class="form-label">Your Name</label>
+    <input type="text" class="form-control" id="finderName" name="finderName" placeholder="Your name">
+  </div>
+
+  <!-- Finder Contact -->
+  <div class="mb-3">
+    <label for="finderContact" class="form-label">Your Contact</label>
+    <input type="text" class="form-control" id="finderContact" name="finderContact" placeholder="Phone or email">
+  </div>
+
+  <!-- Image Upload -->
+  <div class="mb-3">
+    <label for="image" class="form-label">Image (optional)</label>
+    <input class="form-control" type="file" id="image" name="image">
+  </div>
+
+  <!-- Submit Button -->
+  <div class="text-center">
+    <button type="submit" class="btn btn-success px-5">Submit</button>
+  </div>
+
+</form>
+
+<script>
+  // Bootstrap validation
+  (() => {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })
+  })()
+</script>
